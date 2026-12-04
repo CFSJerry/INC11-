@@ -7,6 +7,8 @@
 
 <title>바코드 보드</title>
 
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#333333">
 
@@ -87,10 +89,6 @@ svg{
   color:#666;
 }
 
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="manifest" href="manifest.json">
-
 </style>
 
 </head>
@@ -115,6 +113,7 @@ autofocus>
 <script>
 
 const STORAGE_KEY = "barcode_board";
+const MAX_BARCODES = 50;
 
 let barcodes =
 JSON.parse(
@@ -137,8 +136,8 @@ function addBarcode(code){
 
   barcodes.unshift(code);
 
-  if(barcodes.length > 10){
-    barcodes = barcodes.slice(0,10);
+  if(barcodes.length > MAX_BARCODES){
+    barcodes = barcodes.slice(0, MAX_BARCODES);
   }
 
   saveData();
@@ -179,7 +178,7 @@ function render(){
   list.innerHTML="";
 
   document.getElementById("count").innerHTML =
-  `저장된 바코드 : ${barcodes.length} / 10`;
+  `저장된 바코드 : ${barcodes.length} / ${MAX_BARCODES}`;
 
   barcodes.forEach((code,index)=>{
 
