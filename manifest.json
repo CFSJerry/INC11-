@@ -1,0 +1,13 @@
+{
+  "name": "INC11 Barcode",
+  "short_name": "INC11 Barcode",
+  "start_url": ".",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    }
+  ]
+}
